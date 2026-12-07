@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { whenLoaderGone } from "../../appLoader";
 
 // Animates a number from 0 to `end` when it scrolls into view.
-const CountUp = ({ end, decimals = 0, suffix = "", duration = 1600 }) => {
+const CountUp = ({ end, decimals = 0, prefix = "", suffix = "", duration = 1600 }) => {
   const ref = useRef(null);
   const [value, setValue] = useState(0);
 
@@ -49,7 +49,8 @@ const CountUp = ({ end, decimals = 0, suffix = "", duration = 1600 }) => {
   });
 
   return (
-    <span ref={ref} aria-label={`${end.toLocaleString("en-US")}${suffix}`}>
+    <span ref={ref} aria-label={`${prefix}${end.toLocaleString("en-US")}${suffix}`}>
+      {prefix}
       {formatted}
       {suffix}
     </span>

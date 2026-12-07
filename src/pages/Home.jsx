@@ -12,7 +12,7 @@ import Process from '../components/Home/Process';
 import Reveal from '../components/Reveal';
 import SEO from '../components/SEO';
 import { homeFeaturedProject as featuredProject, homeCaseStudy } from '../data/projects';
-import { AiOutlineDownload, AiOutlineArrowRight } from "react-icons/ai";
+import { AiOutlineArrowRight } from "react-icons/ai";
 import { SiReact, SiNextdotjs, SiSupabase } from "react-icons/si";
 
 const Home = () => {
@@ -52,26 +52,26 @@ const Home = () => {
 
               <div className="hero-description-wrapper">
                 <p className="hero-description">
-                  Full Stack Web Developer building scalable web applications and digital solutions that solve real business problems.
+                  I build custom web systems for businesses: inventory and sales, bookings, and event registration with payments.
                 </p>
 
                 <p className="hero-description-secondary">
-                  I develop modern applications across frontend, backend, databases, APIs, and cloud environments. I focus on creating reliable, user-focused solutions that improve workflows, automate processes, and help businesses grow.
+                  Full-stack developer in Pampanga, Philippines. I started in QA and IT support, so I build with testing in mind.
                 </p>
               </div>
 
               <div className="hero-stats">
                 <div className="hero-stat-item">
-                  <div className="hero-stat-number"><CountUp end={10000} suffix="+" /></div>
-                  <div className="hero-stat-label">Learners Supported</div>
+                  <div className="hero-stat-number"><CountUp end={3} /></div>
+                  <div className="hero-stat-label">Live client projects</div>
                 </div>
                 <div className="hero-stat-item">
-                  <div className="hero-stat-number"><CountUp end={70} suffix="%" /></div>
-                  <div className="hero-stat-label">Stock Error Reduction</div>
+                  <div className="hero-stat-number"><CountUp end={2860} prefix="~" /></div>
+                  <div className="hero-stat-label">Automated tests</div>
                 </div>
                 <div className="hero-stat-item">
-                  <div className="hero-stat-number"><CountUp end={99.9} decimals={1} suffix="%" /></div>
-                  <div className="hero-stat-label">Platform Uptime</div>
+                  <div className="hero-stat-number">$0<span className="hero-stat-unit">/month</span></div>
+                  <div className="hero-stat-label">Hosting (Society 22)</div>
                 </div>
               </div>
 
@@ -81,18 +81,12 @@ const Home = () => {
                   to="/contact"
                   className="btn-primary-hero"
                 >
-                  Let's Build Your Next System
+                  Contact me
                   <AiOutlineArrowRight className="btn-arrow" style={{ marginLeft: "8px" }} />
                 </Button>
-                <Button
-                  as={Link}
-                  to="/resume"
-                  variant="outline-primary"
-                  className="btn-secondary-hero"
-                >
-                  <AiOutlineDownload style={{ marginRight: "8px" }} />
-                  View Resume
-                </Button>
+                <Link to="/resume" className="hero-resume-link">
+                  View my resume
+                </Link>
               </div>
               <p className="hero-final-message">
                 I don't just write code. I understand problems, choose the right technology, and build solutions that create value.
@@ -146,6 +140,9 @@ const Home = () => {
                   <span className="featured-category">{featuredProject.category}</span>
                 </div>
                 <h2>{featuredProject.title}</h2>
+                <p className="project-key-outcome">
+                  <span className="project-meta-label">Result:</span> {featuredProject.outcome[0]}
+                </p>
                 <p>{featuredProject.teaser}</p>
                 <div className="project-tech-list">
                   {featuredProject.techStack.slice(0, 5).map((tech) => (
@@ -174,7 +171,9 @@ const Home = () => {
               <div>
                 <span className="featured-category">Case study · Private client system</span>
                 <h2>{homeCaseStudy.title}</h2>
-                <p>{homeCaseStudy.outcome[0]}</p>
+                <p className="project-key-outcome">
+                  <span className="project-meta-label">Result:</span> {homeCaseStudy.outcome[0]}
+                </p>
               </div>
               <Button as={Link} to={homeCaseStudy.caseStudyPath} className="btn-primary-hero">
                 Read the case study

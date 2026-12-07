@@ -46,13 +46,13 @@ const ProjectCard = (props) => {
           {props.category && <span className="project-category-tag">{props.category}</span>}
           <Card.Title as="h3" className="project-card-title">{props.title}</Card.Title>
 
-          <Card.Text className="project-summary-text">{summaryText}</Card.Text>
-
           {keyOutcome && (
             <p className="project-key-outcome">
-              <span className="project-meta-label">Impact:</span> {keyOutcome}
+              <span className="project-meta-label">Result:</span> {keyOutcome}
             </p>
           )}
+
+          <Card.Text className="project-summary-text">{summaryText}</Card.Text>
 
           {cardTech.length > 0 && (
             <div className="project-tech-list">

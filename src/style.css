@@ -3646,3 +3646,39 @@ body {
     justify-content: center;
   }
 }
+
+/* --------- */
+/* Hero: unit next to a stat, and the small resume link */
+/* --------- */
+.hero-stat-unit {
+  font-size: 0.5em;
+  font-weight: 600;
+  margin-left: 0.1em;
+}
+
+.hero-buttons {
+  align-items: center;
+}
+
+.hero-resume-link {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0.5rem 0.25rem;
+}
+
+.hero-resume-link:hover,
+.hero-resume-link:focus-visible {
+  color: var(--accent-text-hover);
+}
+
+@media (max-width: 767px) {
+  .hero-buttons {
+    align-items: stretch;
+  }
+
+  .hero-resume-link {
+    text-align: center;
+  }
+}
