@@ -251,16 +251,15 @@ export const projects = [
     category: "Learning Platform",
     imgPath: "https://i.ibb.co/tMtsbJLr/Screenshot-2025-12-05-162113.png",
     businessProblem:
-      "The organization needed to deliver learning services to a growing user base while keeping assessments, certifications, and progress tracking centralized.",
+      "The organization needed one place to run its online training: courses, assessments, certificates, and user accounts.",
     solutionBuilt:
-      "An end-to-end learning and user management platform with training workflows, assessments, certification modules, and account controls.",
+      "A learning and user management platform with training workflows, assessments, certificate modules, and account controls.",
     contribution:
-      "Developed core platform modules, integrated payment and user flows, and optimized backend performance for scale.",
+      "Developed core platform modules and integrated the payment and user-account flows.",
     techStack: ["React", "PHP", "MySQL", "REST APIs", "Payment Gateway Integration"],
     outcome: [
-      "Supported an LMS ecosystem used by 10,000+ students and professionals.",
-      "Enabled structured learning operations with automated tracking and certification flows.",
-      "Improved reliability and load performance through API and query optimization.",
+      "Built quiz, certificate, and progress-tracking modules for the learning platform.",
+      "Integrated payment and user-account flows into the platform.",
     ],
     demoLink: "https://www.mstconnectph.com/",
   },
@@ -270,16 +269,15 @@ export const projects = [
     category: "Service Business Website",
     imgPath: "https://www.charliesbarber.shop/images/optimized/store-960.webp",
     businessProblem:
-      "The business needed a stronger digital presence to help potential customers discover services, build trust, and convert interest into bookings.",
+      "The barbershop needed a website where customers can see its services and work, find the shop, and get in touch.",
     solutionBuilt:
-      "A service-focused web experience with clear service journeys, portfolio visibility, and direct contact and booking pathways.",
+      "A service website with service pages, a portfolio of the shop's work, a Google Maps location, and direct contact and booking links.",
     contribution:
-      "Built and optimized the website structure, frontend UX, local visibility setup, and conversion-focused content flows.",
+      "Built the site structure and front-end layout in WordPress and Elementor, set up the Google Maps location, and did the on-page SEO.",
     techStack: ["WordPress", "JavaScript", "Elementor", "Google Maps", "SEO"],
     outcome: [
-      "Improved customer journey clarity from service discovery to inquiry.",
-      "Increased trust with portfolio-first presentation and stronger brand positioning.",
-      "Improved local discoverability through SEO and location-based integrations.",
+      "Live service website with service pages, a work portfolio, and direct contact links.",
+      "Google Maps location and on-page SEO set up for local search.",
     ],
     demoLink: "https://www.charliesbarber.shop/",
   },
