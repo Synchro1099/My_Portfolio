@@ -1,4 +1,4 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Disallow:
-Sitemap: https://society22.club/sitemap.xml
+Sitemap: https://jan-portfolio.vercel.app/sitemap.xml

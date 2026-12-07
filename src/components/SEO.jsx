@@ -1,7 +1,7 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
 
-const SITE_URL = "https://society22.club";
+const SITE_URL = "https://jan-portfolio.vercel.app";
 const BASE_NAME = "Jan Mark Pereda";
 const DEFAULT_TITLE = "Jan Mark Pereda | Full Stack Web Developer | React, Node.js, Laravel";
 const DEFAULT_DESCRIPTION = "Jan Mark Pereda is a Full Stack Developer building scalable web applications and digital solutions with React, Node.js, Laravel, APIs, and cloud deployment.";
