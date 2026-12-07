@@ -249,7 +249,7 @@ export const projects = [
     id: "lily-co",
     title: "Lily & Co. — E-commerce Website",
     category: "E-commerce Website",
-    imgPath: "https://i.ibb.co/XxnSxPN4/lily-co.png",
+    imgPath: `${process.env.PUBLIC_URL}/projects/lilyco.jpg`,
     businessProblem:
       "The brand sells online through a Shopify store that needed custom work on both the storefront and the store's back office.",
     solutionBuilt:
