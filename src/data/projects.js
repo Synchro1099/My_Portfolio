@@ -150,30 +150,101 @@ const society22 = {
   ],
 };
 
+// Private client system: no screenshots, no live link, and the client is never named.
+// It has its own page at /project/inventory-system (src/pages/CaseStudy.jsx).
+const inventorySystem = {
+  id: "inventory-system",
+  title: "Inventory & Sales System for a Jewelry Business (Philippines)",
+  category: "Business System",
+  caseStudyPath: "/project/inventory-system",
+  // Text shown in the card's image area, since there is no screenshot.
+  mediaLabel: "Inventory & Sales System",
+  privateNote: "Private client system — live demo available on request",
+  solutionBuilt:
+    "A custom system that runs stock, purchasing and sales: unique and counted items, multi-currency purchasing with batch costing, and agent selling with reservations and staged payments.",
+  outcome: [
+    "Delivered in 2 phases, now in client acceptance testing.",
+    "Cost and supplier data protected in the database with Row Level Security, not only hidden in the UI.",
+    "About 2,860 unit tests and 133 database migrations.",
+  ],
+  techStack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "shadcn/ui", "Supabase", "Vercel"],
+  caseStudy: {
+    seoTitle: "Inventory & Sales System Case Study",
+    seoDescription:
+      "Case study: an inventory, purchasing and sales system for a jewelry business in the Philippines, built solo with Next.js, TypeScript and Supabase.",
+    problem:
+      "A jewelry business needed one system to run its stock, purchasing and sales. Some pieces are one of a kind and must be tracked individually, while other stock is counted. Goods are bought in more than one currency and need accurate costs. Sales go through agents, with reservations, pre-orders and payments in stages. And cost and supplier information has to stay visible only to the people who are allowed to see it.",
+    built: [
+      {
+        title: "Inventory",
+        text: "Unique and counted items, transfers, loans and adjustments.",
+      },
+      {
+        title: "Purchasing & costing",
+        text: "Multi-currency purchase orders, a 5-step receiving process, batch costs, and oldest-batch-first costing.",
+      },
+      {
+        title: "Selling",
+        text: "An agent catalog, reservations, pre-orders, backorders, GIA/IGI item requests, staged payments and receipts.",
+      },
+      {
+        title: "Barcodes & counting",
+        text: "Barcode support and stock counting.",
+      },
+      {
+        title: "Running the business",
+        text: "Reports, bulk price updates, product import, user roles, and an append-only audit log.",
+      },
+    ],
+    howItWorks: [
+      { title: "Buy", text: "A purchase order is raised in the currency the goods are bought in." },
+      { title: "Receive", text: "Goods are received in 5 steps and recorded as batches, each with its own cost." },
+      { title: "Track", text: "Each item is tracked one by one or by quantity, and can be transferred, loaned out or adjusted. Barcodes and stock counts keep the records in line with the physical stock." },
+      { title: "Sell", text: "Agents sell from a catalog. Items can be reserved, pre-ordered or backordered, GIA/IGI items can be requested, and payments can be made in stages, with receipts." },
+      { title: "Cost", text: "When stock is sold, its cost is taken from the oldest batch first." },
+      { title: "Oversee", text: "Reports, bulk price updates and product import keep the business running. Roles control who can do what, and every change is written to an append-only audit log." },
+    ],
+    techGroups: [
+      { label: "Front end", items: "Next.js 16, React 19, TypeScript (strict), Tailwind CSS v4, shadcn/ui" },
+      { label: "Database, Auth & Storage", items: "Supabase: Postgres, Auth, Row Level Security, Storage" },
+      { label: "Hosting", items: "Vercel" },
+      { label: "Quality", items: "About 2,860 unit tests and 133 database migrations" },
+    ],
+    decisions: [
+      {
+        title: "Security in the database, not just the UI",
+        text: "Cost and supplier data are protected with Postgres Row Level Security, so a user without access cannot read them, even outside the app's screens.",
+      },
+      {
+        title: "Append-only audit log",
+        text: "Changes are recorded in a log that can be added to but not edited, so the history can be trusted.",
+      },
+      {
+        title: "Batch costing, oldest batch first",
+        text: "Each received batch keeps its own cost, and sales use the oldest batch first.",
+      },
+      {
+        title: "Strict typing and tests",
+        text: "TypeScript in strict mode, about 2,860 unit tests, and every database change kept as one of 133 migrations.",
+      },
+    ],
+    result: ["Delivered in 2 phases.", "Now in client acceptance testing."],
+    role: "Solo: design, development, testing, documentation and handover.",
+    // Screenshots (test data only) can be added later as { src, alt, caption }.
+    // The section stays hidden while this list is empty.
+    screenshots: [],
+  },
+};
+
 export const homeFeaturedProject = society22;
+
+// Linked from the homepage, under the feature.
+export const homeCaseStudy = inventorySystem;
 
 export const projects = [
   society22,
   svilla,
-  {
-    id: "lily-co",
-    title: "Lily & Co.",
-    category: "E-commerce & Operations",
-    imgPath: "https://i.ibb.co/XxnSxPN4/lily-co.png",
-    businessProblem:
-      "The brand needed a more reliable way to manage inventory and daily e-commerce operations while maintaining a smooth customer buying experience.",
-    solutionBuilt:
-      "A full-stack business management and commerce workflow that connected stock monitoring, product updates, and storefront operations.",
-    contribution:
-      "Led full-stack implementation across frontend experience, backend logic, inventory automation, and deployment optimization.",
-    techStack: ["React", "Shopify", "PostgreSQL", "AWS", "JavaScript"],
-    outcome: [
-      "Reduced out-of-stock errors by 70% via custom stocking and inventory automation.",
-      "Improved operational speed by reducing repetitive manual inventory tasks.",
-      "Strengthened platform reliability through modular architecture improvements.",
-    ],
-    demoLink: "https://lilyandco.com.ph/",
-  },
+  inventorySystem,
   {
     id: "mst-connect",
     title: "MST CONNECT PH",

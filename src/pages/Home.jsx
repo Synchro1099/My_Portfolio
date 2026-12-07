@@ -11,7 +11,7 @@ import TechMarquee from '../components/Home/TechMarquee';
 import Process from '../components/Home/Process';
 import Reveal from '../components/Reveal';
 import SEO from '../components/SEO';
-import { homeFeaturedProject as featuredProject } from '../data/projects';
+import { homeFeaturedProject as featuredProject, homeCaseStudy } from '../data/projects';
 import { AiOutlineDownload, AiOutlineArrowRight } from "react-icons/ai";
 import { SiReact, SiNextdotjs, SiSupabase } from "react-icons/si";
 
@@ -168,6 +168,18 @@ const Home = () => {
                   </Button>
                 </div>
               </div>
+            </Reveal>
+
+            <Reveal className="home-case-link spotlight">
+              <div>
+                <span className="featured-category">Case study · Private client system</span>
+                <h2>{homeCaseStudy.title}</h2>
+                <p>{homeCaseStudy.outcome[0]}</p>
+              </div>
+              <Button as={Link} to={homeCaseStudy.caseStudyPath} className="btn-primary-hero">
+                Read the case study
+                <AiOutlineArrowRight className="btn-arrow" style={{ marginLeft: "8px" }} />
+              </Button>
             </Reveal>
           </Container>
         </Container>

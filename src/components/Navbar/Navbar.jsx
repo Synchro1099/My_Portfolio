@@ -78,7 +78,7 @@ function NavBar() {
               <Nav.Link
                 as={Link}
                 to="/project"
-                className={location.pathname === "/project" ? "nav-link active" : "nav-link"}
+                className={location.pathname.startsWith("/project") ? "nav-link active" : "nav-link"}
                 aria-current={location.pathname === "/project" ? "page" : undefined}
                 onClick={() => updateExpanded(false)}
               >

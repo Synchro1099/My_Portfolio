@@ -2,8 +2,9 @@ import React, { useState } from "react";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
+import { Link } from "react-router-dom";
 import { CgWebsite } from "react-icons/cg";
-import { AiOutlineFileText } from "react-icons/ai";
+import { AiOutlineFileText, AiOutlineLock } from "react-icons/ai";
 
 const ProjectCard = (props) => {
   const [showModal, setShowModal] = useState(false);
@@ -22,7 +23,11 @@ const ProjectCard = (props) => {
     <>
       <Card className="project-card-view spotlight">
         <div className={isLogo ? "project-card-media project-card-media--logo" : "project-card-media"}>
-          {imgFailed ? (
+          {!props.imgPath ? (
+            <div className="project-card-fallback project-card-fallback--text" aria-hidden="true">
+              {props.mediaLabel || props.title}
+            </div>
+          ) : imgFailed ? (
             <div className="project-card-fallback" aria-hidden="true">
               {props.title}
             </div>
@@ -57,15 +62,33 @@ const ProjectCard = (props) => {
             </div>
           )}
 
+          {props.privateNote && (
+            <p className="project-private-note">
+              <AiOutlineLock aria-hidden="true" /> {props.privateNote}
+            </p>
+          )}
+
           <div className="project-actions-row">
-            <Button
-              variant="outline-primary"
-              className="project-case-btn"
-              onClick={openModal}
-              aria-label={`Read case study for ${props.title}`}
-            >
-              <AiOutlineFileText /> &nbsp;Case Study
-            </Button>
+            {props.caseStudyPath ? (
+              <Button
+                as={Link}
+                to={props.caseStudyPath}
+                variant="outline-primary"
+                className="project-case-btn"
+                aria-label={`Read case study for ${props.title}`}
+              >
+                <AiOutlineFileText /> &nbsp;Case Study
+              </Button>
+            ) : (
+              <Button
+                variant="outline-primary"
+                className="project-case-btn"
+                onClick={openModal}
+                aria-label={`Read case study for ${props.title}`}
+              >
+                <AiOutlineFileText /> &nbsp;Case Study
+              </Button>
+            )}
             {props.demoLink && (
               <Button
                 variant="primary"
@@ -82,132 +105,134 @@ const ProjectCard = (props) => {
         </Card.Body>
       </Card>
 
-      <Modal show={showModal} onHide={closeModal} size="lg" centered className="project-modal">
-        <Modal.Header closeButton>
-          <Modal.Title>{props.title}</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-          {props.category && <span className="project-category-tag">{props.category}</span>}
+      {!props.caseStudyPath && (
+        <Modal show={showModal} onHide={closeModal} size="lg" centered className="project-modal">
+          <Modal.Header closeButton>
+            <Modal.Title>{props.title}</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            {props.category && <span className="project-category-tag">{props.category}</span>}
 
-          {props.businessProblem && (
-            <section className="project-modal-section">
-              <h4>The Problem</h4>
-              <p>{props.businessProblem}</p>
-            </section>
-          )}
+            {props.businessProblem && (
+              <section className="project-modal-section">
+                <h4>The Problem</h4>
+                <p>{props.businessProblem}</p>
+              </section>
+            )}
 
-          {props.solutionBuilt && (
-            <section className="project-modal-section">
-              <h4>The Solution</h4>
-              <p>{props.solutionBuilt}</p>
-            </section>
-          )}
+            {props.solutionBuilt && (
+              <section className="project-modal-section">
+                <h4>The Solution</h4>
+                <p>{props.solutionBuilt}</p>
+              </section>
+            )}
 
-          {props.contribution && (
-            <section className="project-modal-section">
-              <h4>My Contribution</h4>
-              <p>{props.contribution}</p>
-            </section>
-          )}
+            {props.contribution && (
+              <section className="project-modal-section">
+                <h4>My Contribution</h4>
+                <p>{props.contribution}</p>
+              </section>
+            )}
 
-          {props.outcome && props.outcome.length > 0 && (
-            <section className="project-modal-section">
-              <h4>Outcome</h4>
-              <ul className="project-impact-list">
-                {props.outcome.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-          )}
+            {props.outcome && props.outcome.length > 0 && (
+              <section className="project-modal-section">
+                <h4>Outcome</h4>
+                <ul className="project-impact-list">
+                  {props.outcome.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-          {props.customerFeatures && (
-            <section className="project-modal-section">
-              <h4>{props.customerTitle || "Customer Side"}</h4>
-              <ul className="project-impact-list">
-                {props.customerFeatures.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-          )}
+            {props.customerFeatures && (
+              <section className="project-modal-section">
+                <h4>{props.customerTitle || "Customer Side"}</h4>
+                <ul className="project-impact-list">
+                  {props.customerFeatures.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-          {props.ownerFeatures && (
-            <section className="project-modal-section">
-              <h4>Owner Portal</h4>
-              <ul className="project-impact-list">
-                {props.ownerFeatures.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-          )}
+            {props.ownerFeatures && (
+              <section className="project-modal-section">
+                <h4>Owner Portal</h4>
+                <ul className="project-impact-list">
+                  {props.ownerFeatures.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-          {props.highlights && (
-            <section className="project-modal-section">
-              <h4>Technical Highlights</h4>
-              <ul className="project-impact-list">
-                {props.highlights.map((item) => (
-                  <li key={item.title}>
-                    <strong>{item.title}:</strong> {item.text}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+            {props.highlights && (
+              <section className="project-modal-section">
+                <h4>Technical Highlights</h4>
+                <ul className="project-impact-list">
+                  {props.highlights.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}:</strong> {item.text}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-          {props.hardening && (
-            <section className="project-modal-section">
-              <h4>{props.hardening.title}</h4>
-              <ul className="project-impact-list">
-                {props.hardening.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-          )}
+            {props.hardening && (
+              <section className="project-modal-section">
+                <h4>{props.hardening.title}</h4>
+                <ul className="project-impact-list">
+                  {props.hardening.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-          {props.techGroups ? (
-            <section className="project-modal-section">
-              <h4>Technology</h4>
-              <dl className="project-tech-groups">
-                {props.techGroups.map((group) => (
-                  <div key={group.label}>
-                    <dt>{group.label}</dt>
-                    <dd>{group.items}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          ) : (
-            props.techStack && props.techStack.length > 0 && (
+            {props.techGroups ? (
               <section className="project-modal-section">
                 <h4>Technology</h4>
-                <div className="project-tech-list">
-                  {props.techStack.map((tech) => (
-                    <span className="project-tech-chip" key={tech}>{tech}</span>
+                <dl className="project-tech-groups">
+                  {props.techGroups.map((group) => (
+                    <div key={group.label}>
+                      <dt>{group.label}</dt>
+                      <dd>{group.items}</dd>
+                    </div>
                   ))}
-                </div>
+                </dl>
               </section>
-            )
-          )}
-        </Modal.Body>
-        <Modal.Footer>
-          {props.demoLink && (
-            <Button
-              variant="primary"
-              href={props.demoLink}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <CgWebsite /> &nbsp;Visit Live Site
+            ) : (
+              props.techStack && props.techStack.length > 0 && (
+                <section className="project-modal-section">
+                  <h4>Technology</h4>
+                  <div className="project-tech-list">
+                    {props.techStack.map((tech) => (
+                      <span className="project-tech-chip" key={tech}>{tech}</span>
+                    ))}
+                  </div>
+                </section>
+              )
+            )}
+          </Modal.Body>
+          <Modal.Footer>
+            {props.demoLink && (
+              <Button
+                variant="primary"
+                href={props.demoLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <CgWebsite /> &nbsp;Visit Live Site
+              </Button>
+            )}
+            <Button variant="secondary" onClick={closeModal}>
+              Close
             </Button>
-          )}
-          <Button variant="secondary" onClick={closeModal}>
-            Close
-          </Button>
-        </Modal.Footer>
-      </Modal>
+          </Modal.Footer>
+        </Modal>
+      )}
     </>
   );
 };

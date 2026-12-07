@@ -19,6 +19,7 @@ const Skill = lazy(() => import('./pages/Skillset'));
 const Project = lazy(() => import('./pages/Projects'));
 const Resume = lazy(() => import('./pages/Resume'));
 const Contact = lazy(() => import('./pages/Contact'));
+const CaseStudy = lazy(() => import('./pages/CaseStudy'));
 
 // Re-mounts on every route change so each page fades in.
 function AnimatedRoutes() {
@@ -31,6 +32,7 @@ function AnimatedRoutes() {
           <Route path="/" element={<Home />} />
           <Route path="/skillset" element={<Skill />} />
           <Route path="/project" element={<Project />} />
+          <Route path="/project/:projectId" element={<CaseStudy />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Navigate to="/" />} />
