@@ -19,26 +19,34 @@ const About = () => {
             <h2 style={{ fontSize: "2.6em" }}>
                <span className="yellow"> About ME </span> 
             </h2>
-               <p className="home-about-body">
-                    I am a Full Stack Web Developer focused on building practical, scalable, and user-friendly web applications.
-                    <br />
-                    <br />
-                    My experience includes developing business systems, digital platforms, e-commerce solutions, dashboards, and custom applications.
-                    <br />
-                    <br />
-                    I enjoy understanding problems, designing effective solutions, and using the right technologies to create reliable products.
-                  </p>
+              <p className="home-about-body">
+                I'm a full-stack web developer from Pampanga, Philippines. I started on the QA and IT support side, most recently as an IT Technical Support intern at Clark Outsourcing (July–October 2026). That showed me how systems fail for real users, so I build with testing in mind.
+                <br />
+                <br />
+                Now I build full-stack web systems for businesses in the Philippines. I work solo from design to handover, back each system with automated tests, and enforce security rules in the database, not just on screen.
+              </p>
 
               <Reveal className="experience-summary-card spotlight">
-                <h2 className="experience-title">Professional Experience</h2>
-                <p className="experience-summary-text">
-                  Experienced in building web applications and digital solutions for different industries. I have worked on production systems involving business operations, online platforms, integrations, automation, and performance optimization.
-                </p>
+                <h3 className="experience-title">Experience</h3>
                 <ul className="experience-summary-list">
-                  <li>Built scalable web applications and internal business systems.</li>
-                  <li>Developed platforms with frontend, backend, database, and API integrations.</li>
-                  <li>Improved workflows through automation and optimized solutions.</li>
-                  <li>Worked with different technologies and adapted to project requirements.</li>
+                  <li>
+                    <strong>IT Technical Support Intern, Clark Outsourcing</strong> (Jul–Oct 2026): hardware, network and remote support for Windows and macOS users, tracked through a ticketing system.
+                  </li>
+                  <li>
+                    <strong>Inventory &amp; sales system for a jewelry business</strong>: built solo, delivered in 2 phases, now in client acceptance testing. About 2,860 unit tests.
+                  </li>
+                  <li>
+                    <strong>S-Villa venue booking platform</strong>: built solo and live. Double-bookings are blocked by the database; 156 automated tests.
+                  </li>
+                  <li>
+                    <strong>Society 22 event registration &amp; payment platform</strong>: built solo and live on the brand's own domain, on serverless hosting.
+                  </li>
+                  <li>
+                    <strong>Full Stack Web Developer, MSTCONNECT</strong> (2022–2023)
+                  </li>
+                  <li>
+                    <strong>Freelance Web Developer, Spinhub</strong> (2019–2023)
+                  </li>
                 </ul>
               </Reveal>
 
