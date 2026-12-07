@@ -53,10 +53,13 @@ function App() {
   return (
     <Router>
       <div className="App" id="scroll">
+        <a href="#main-content" className="skip-link">Skip to content</a>
         <ScrollProgress />
         <Navbar />
         <ScrollToTop />
-        <AnimatedRoutes />
+        <main id="main-content" tabIndex={-1}>
+          <AnimatedRoutes />
+        </main>
         <Footer />
       </div>
     </Router>

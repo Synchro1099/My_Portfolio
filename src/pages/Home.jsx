@@ -11,6 +11,7 @@ import TechMarquee from '../components/Home/TechMarquee';
 import Process from '../components/Home/Process';
 import Reveal from '../components/Reveal';
 import SEO from '../components/SEO';
+import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { homeFeaturedProject as featuredProject, homeCaseStudy } from '../data/projects';
 import { AiOutlineArrowRight } from "react-icons/ai";
 import { SiReact, SiNextdotjs, SiSupabase } from "react-icons/si";
@@ -18,6 +19,7 @@ import { SiReact, SiNextdotjs, SiSupabase } from "react-icons/si";
 const Home = () => {
   // A logo (no screenshot) is shown on a dark panel instead of edge to edge.
   const isLogo = featuredProject.imgStyle === "logo";
+  const reducedMotion = usePrefersReducedMotion();
 
   return (
     <>
@@ -97,9 +99,10 @@ const Home = () => {
               <div className="hero-image-wrapper">
                 <div className="hero-image-background"></div>
                 <Tilt
+                  tiltEnable={!reducedMotion}
+                  glareEnable={!reducedMotion}
                   tiltMaxAngleX={4}
                   tiltMaxAngleY={4}
-                  glareEnable
                   glareMaxOpacity={0.08}
                   glareBorderRadius="16px"
                   className="hero-tilt"

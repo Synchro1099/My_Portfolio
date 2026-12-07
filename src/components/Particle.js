@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import Particles from "react-tsparticles";
+import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion";
 
-// Particles are skipped on phone-sized screens to save battery and frames.
+// Particles are skipped on phone-sized screens to save battery and frames,
+// and for visitors who ask for reduced motion.
 const WIDE_QUERY = "(min-width: 768px)";
 
 function Particle() {
@@ -14,7 +16,9 @@ function Particle() {
     return () => query.removeEventListener("change", onChange);
   }, []);
 
-  if (!wide) return null;
+  const reducedMotion = usePrefersReducedMotion();
+
+  if (!wide || reducedMotion) return null;
 
   return (
     <Particles

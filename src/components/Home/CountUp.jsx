@@ -49,10 +49,13 @@ const CountUp = ({ end, decimals = 0, prefix = "", suffix = "", duration = 1600 
   });
 
   return (
-    <span ref={ref} aria-label={`${prefix}${end.toLocaleString("en-US")}${suffix}`}>
-      {prefix}
-      {formatted}
-      {suffix}
+    <span ref={ref}>
+      <span className="visually-hidden">{`${prefix}${end.toLocaleString("en-US")}${suffix}`}</span>
+      <span aria-hidden="true">
+        {prefix}
+        {formatted}
+        {suffix}
+      </span>
     </span>
   );
 };

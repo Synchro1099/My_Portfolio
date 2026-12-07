@@ -36,6 +36,8 @@ const ProjectCard = (props) => {
               variant="top"
               src={props.imgPath}
               alt={isLogo ? `${props.title.split(" — ")[0]} logo` : `${props.title} project preview`}
+              width="800"
+              height="450"
               loading="lazy"
               decoding="async"
               onError={() => setImgFailed(true)}

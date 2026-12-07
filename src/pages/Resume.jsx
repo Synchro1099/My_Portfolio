@@ -106,7 +106,19 @@ const Resume = () => {
               <Col lg={6} className="hero-image-section">
                 <div className="hero-image-wrapper">
                   <div className="hero-image-background"></div>
-                  <div className="resume-pdf-preview" onClick={handleOpenModal}>
+                  <div
+                    className="resume-pdf-preview"
+                    role="button"
+                    tabIndex={0}
+                    aria-label="Click to view full resume"
+                    onClick={handleOpenModal}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleOpenModal();
+                      }
+                    }}
+                  >
                     <div className="resume-preview-overlay">
                       <AiOutlineZoomIn className="zoom-icon" />
                       <span className="zoom-text">Click to view full resume</span>
@@ -117,6 +129,7 @@ const Resume = () => {
                           <p style={{color:'#b00'}}>Error: {String(pdfError)}</p>
                         </div>
                       ) : (
+                        <div aria-hidden="true">
                         <Document
                           file={pdf}
                           onLoadSuccess={onDocumentLoadSuccess}
@@ -136,10 +149,13 @@ const Resume = () => {
                                 pageNumber={index + 1}
                                 scale={scale * 0.55}
                                 className="a4-page"
+                                renderTextLayer={false}
+                                renderAnnotationLayer={false}
                               />
                             </div>
                           ))}
                         </Document>
+                        </div>
                       )}
                   </div>
                 </div>

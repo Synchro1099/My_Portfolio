@@ -20,7 +20,7 @@ const Footer = () => {
           <Col lg={4} md={12} className="footer-left">
             <Link to="/" className="footer-brand">
               <div className="footer-logo-icon">
-                <img src={`${process.env.PUBLIC_URL}/Logo.png`} alt="Jan Mark logo" className="footer-logo-image" />
+                <img src={`${process.env.PUBLIC_URL}/logo-192.png`} alt="Jan Mark logo" className="footer-logo-image" width="52" height="52" loading="lazy" decoding="async" />
               </div>
               <div className="footer-brand-text">
                 <span className="footer-name">Jan Mark Pereda</span>

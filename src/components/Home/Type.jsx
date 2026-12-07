@@ -57,7 +57,8 @@ const Type = () => {
   }, [text, index, deleting, reducedMotion]);
 
   return (
-    <div className="Typewriter" aria-label={STRINGS.join(", ")}>
+    <div className="Typewriter">
+      <span className="visually-hidden">{STRINGS.join(", ")}</span>
       <span className="Typewriter__wrapper" aria-hidden="true">{text}</span>
       <span className="Typewriter__cursor" aria-hidden="true">|</span>
     </div>

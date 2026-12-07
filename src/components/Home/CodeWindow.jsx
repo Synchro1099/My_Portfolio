@@ -141,7 +141,7 @@ const CodeWindow = () => {
   let caretPlaced = false;
 
   return (
-    <div className="code-window" ref={ref}>
+    <div className="code-window" ref={ref} role="group" aria-label={`${snippet.file} code sample`}>
       <div className="code-window-bar">
         <div className="code-window-dots" aria-hidden="true">
           <span></span>
@@ -164,7 +164,7 @@ const CodeWindow = () => {
         </div>
       </div>
 
-      <pre className="code-window-body" aria-label={`${snippet.file} code sample`}>
+      <pre className="code-window-body">
         <code>
           {lines.map(({ line, tokens }, lineIndex) => {
             const lineBudget = Math.max(Math.min(remaining, line.length), 0);

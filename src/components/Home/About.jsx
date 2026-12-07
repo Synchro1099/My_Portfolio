@@ -3,6 +3,7 @@ import { Container, Row, Col } from "react-bootstrap";
 import ProfilePic from "../../assets/picture.jpg";
 import Tilt from "react-parallax-tilt";
 import Reveal from "../Reveal";
+import usePrefersReducedMotion from "../../hooks/usePrefersReducedMotion";
 import {
   AiFillGithub,
   AiOutlineFacebook
@@ -11,6 +12,8 @@ import { FaLinkedinIn } from "react-icons/fa";
 
 
 const About = () => {
+  const reducedMotion = usePrefersReducedMotion();
+
   return (
     <Container fluid className="home-about-section" id="about">
       <Container>
@@ -53,7 +56,7 @@ const About = () => {
 
           </Col>
           <Col md={4} className="myAvtar">
-            <Tilt>
+            <Tilt tiltEnable={!reducedMotion}>
               <img src={ProfilePic} className="img-fluid" alt="Portrait of Jan Mark Pereda" loading="lazy" decoding="async" />
             </Tilt>
           </Col>
