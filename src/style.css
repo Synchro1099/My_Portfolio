@@ -968,81 +968,6 @@ html {
     margin-bottom: 0.22rem;
   }
   
-  .home-about-social {
-    text-align: center !important;
-    padding-top: 25px;
-    color: var(--text-strong) !important;
-  }
-  
-  .home-about-social-links {
-    justify-content: center !important;
-    padding-top: 15px !important;
-    display: inline-block !important;
-    position: relative !important;
-    padding-inline-start: 0 !important;
-  }
-  
-  .home-social-icons {
-    position: relative !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 40px !important;
-    height: 40px !important;
-    font-size: 1.2em !important;
-    background: #0046FF !important;
-    color: #E3E3E3 !important;
-    border-radius: 50% !important;
-    transition: all 0.3s ease !important;
-    text-decoration: none !important;
-    z-index: 1;
-  }
-  
-  .home-social-icons::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: #0033CC;
-    transition: 0.3s;
-    transform: scale(0.9);
-    z-index: -1;
-  }
-  
-  @media (hover: hover) and (pointer: fine) {
-    .home-social-icons:hover::before {
-      transform: scale(1.1);
-      box-shadow: 0 0 15px #0046FF;
-    }
-  }
-  
-  @media (hover: hover) and (pointer: fine) {
-    .home-social-icons:hover {
-      color: #E3E3E3 !important;
-      box-shadow: 0 0 5px #0046FF;
-      background: #0033CC !important;
-      transform: translateY(-3px);
-    }
-  }
-
-  .home-social-icons svg {
-    display: block;
-    z-index: 1;
-  }
-  
-  .social-icons {
-    display: inline-block !important;
-    padding-right: 15px;
-    padding-left: 15px;
-  }
-  
-  .icon-colour {
-    color: #E3E3E3 !important;
-  }
-  
   /* --------- */
   /* Footer */
   /* --------- */
@@ -3711,4 +3636,88 @@ body {
 
 #main-content:focus {
   outline: none !important;
+}
+
+/* --------- */
+/* Contact: email first, then the form, then other links */
+/* --------- */
+.contact-email-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+  margin: 2rem auto 0 auto;
+  max-width: 640px;
+  background: var(--surface);
+  border: 1px solid rgba(var(--line-rgb), 0.1);
+  border-radius: 16px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: 0 14px 35px rgba(35, 76, 106, 0.12);
+}
+
+.contact-email-address {
+  color: var(--text-strong);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-email-address:hover,
+.contact-email-address:focus-visible {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+.contact-form-heading,
+.contact-elsewhere-heading {
+  text-align: center;
+  color: var(--text-strong);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+}
+
+.contact-elsewhere-heading {
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+}
+
+.contact-elsewhere-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact-elsewhere-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.4rem 0.2rem;
+}
+
+.contact-elsewhere-links a:hover,
+.contact-elsewhere-links a:focus-visible {
+  color: var(--accent-text-hover);
+  text-decoration: underline;
+}
+
+@media (max-width: 575px) {
+  .contact-email-card {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .contact-email-card .btn-primary-hero {
+    justify-content: center;
+  }
 }

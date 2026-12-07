@@ -4,11 +4,6 @@ import ProfilePic from "../../assets/picture.jpg";
 import Tilt from "react-parallax-tilt";
 import Reveal from "../Reveal";
 import usePrefersReducedMotion from "../../hooks/usePrefersReducedMotion";
-import {
-  AiFillGithub,
-  AiOutlineFacebook
-} from "react-icons/ai";
-import { FaLinkedinIn } from "react-icons/fa";
 
 
 const About = () => {
@@ -59,49 +54,6 @@ const About = () => {
             <Tilt tiltEnable={!reducedMotion}>
               <img src={ProfilePic} className="img-fluid" alt="Portrait of Jan Mark Pereda" loading="lazy" decoding="async" />
             </Tilt>
-          </Col>
-        </Row>
-        <Row>
-          <Col md={12} className="home-about-social">
-            <h3>FIND ME ON</h3>
-            <p>
-              Feel free to <span className="yellow">connect</span> with me.
-            </p>
-            <ul className="home-about-social-links">
-              <li className="social-icons">
-                <a
-                  href="https://github.com/Synchro1099"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour home-social-icons"
-                  aria-label="github"
-                >
-                  <AiFillGithub />
-                </a>
-              </li>
-              <li className="social-icons">
-                <a
-                  href="https://www.facebook.com/pereda.janmark"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour home-social-icons"
-                  aria-label="facebook"
-                >
-                  <AiOutlineFacebook />
-                </a>
-              </li>
-              <li className="social-icons">
-                <a
-                  href="https://www.linkedin.com/in/jan-mark-pereda-209806262/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour home-social-icons"
-                  aria-label="linkedin"
-                >
-                  <FaLinkedinIn />
-                </a>
-              </li>
-            </ul>
           </Col>
         </Row>
       </Container>

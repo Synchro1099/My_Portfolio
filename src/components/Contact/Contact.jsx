@@ -3,6 +3,7 @@ import { Row, Col } from "react-bootstrap";
 import Button from 'react-bootstrap/Button';
 import './Contact.css';
 import emailjs from '@emailjs/browser';
+import { CONTACT_EMAIL } from '../../data/contact';
 
 const EMAILJS_SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID || 'service_eegilxo';
 const EMAILJS_TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID || 'template_cjshpvu';
@@ -88,7 +89,7 @@ const Contact = () => {
             setNotDone(false);
             setDone(false);
             // Details stay in the console; visitors get a friendly fallback.
-            setErrorMessage('Sorry, your message could not be sent right now. Please try again, or email me directly at peredajanmark@gmail.com.');
+            setErrorMessage('Sorry, your message could not be sent right now. Please try again, or email me directly at ' + CONTACT_EMAIL + '.');
         } finally {
             setSending(false);
         }
