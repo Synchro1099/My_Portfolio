@@ -246,6 +246,24 @@ export const projects = [
   svilla,
   inventorySystem,
   {
+    id: "lily-co",
+    title: "Lily & Co. — E-commerce Website",
+    category: "E-commerce Website",
+    imgPath: "https://i.ibb.co/XxnSxPN4/lily-co.png",
+    businessProblem:
+      "The brand sells online through a Shopify store that needed custom work on both the storefront and the store's back office.",
+    solutionBuilt:
+      "Customized the Shopify storefront and back-end setup for product pages, product updates, promotions, and checkout, and built sales analytics dashboards.",
+    contribution:
+      "Worked on the site as an employee: Shopify theme and store customization, plus the sales dashboards.",
+    techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"],
+    outcome: [
+      "Customized Shopify storefront for product pages, promotions, and checkout.",
+      "Sales analytics dashboards for tracking store performance.",
+    ],
+    demoLink: "https://lilyandco.com.ph/",
+  },
+  {
     id: "mst-connect",
     title: "MST CONNECT PH",
     category: "Learning Platform",
