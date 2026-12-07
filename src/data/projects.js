@@ -267,7 +267,7 @@ export const projects = [
     id: "mst-connect",
     title: "MST CONNECT PH",
     category: "Learning Platform",
-    imgPath: "https://i.ibb.co/tMtsbJLr/Screenshot-2025-12-05-162113.png",
+    imgPath: `${process.env.PUBLIC_URL}/projects/mstconnect.jpg`,
     businessProblem:
       "The organization needed one place to run its online training: courses, assessments, certificates, and user accounts.",
     solutionBuilt:
@@ -285,7 +285,7 @@ export const projects = [
     id: "charlies-barber",
     title: "Charlie's Barber & Salon",
     category: "Service Business Website",
-    imgPath: "https://www.charliesbarber.shop/images/optimized/store-960.webp",
+    imgPath: `${process.env.PUBLIC_URL}/projects/charlies.jpg`,
     businessProblem:
       "The barbershop needed a website where customers can see its services and work, find the shop, and get in touch.",
     solutionBuilt:
